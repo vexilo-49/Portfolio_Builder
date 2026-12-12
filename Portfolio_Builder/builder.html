@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Maker - Build</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Portfolio Maker</h1>
+    <div class="topright">
+      <span class="credit">Made by Soham, Aaryan, Varad and Akhilesh</span>
+      <a class="back" href="templates.html">Change template</a>
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT SIDE: the form -->
+    <form class="editor" oninput="update()">
+      <h2>Your details</h2>
+
+      <label for="photo">Your photo</label>
+      <input type="file" id="photo" accept="image/*" onchange="showPhoto()">
+
+      <label for="name">Full name</label>
+      <input type="text" id="name" placeholder="Your Name">
+
+      <label for="tagline">Tagline</label>
+      <input type="text" id="tagline" placeholder="Your tagline">
+
+      <label for="about">About you</label>
+      <textarea id="about" rows="3" placeholder="Two or three lines about yourself"></textarea>
+
+      <h2 class="sections-title">Your sections</h2>
+      <p class="hint">Add any section you want. Write one item per line. To add a short description, use: Title - description</p>
+
+      <div id="section-list"></div>
+      <button type="button" class="add" onclick="addSection('', ''); update();">+ Add a section</button>
+
+      <h2 class="sections-title">Contact (optional)</h2>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="your@email.com">
+
+      <label for="link">GitHub, LinkedIn or Instagram</label>
+      <input type="text" id="link" placeholder="your-link.com">
+    </form>
+
+    <!-- RIGHT SIDE: the portfolio -->
+    <section class="portfolio" id="portfolio">
+    <div class="page">
+
+      <!-- Menu bar (some templates show it, others hide it) -->
+      <nav class="nav">
+        <div class="brand"><span class="logo" id="p-initial">Y</span><span id="p-brand">Your Name</span></div>
+        <div class="links"><a href="#p-about">About</a><a href="#p-contact" class="pill">Contact</a></div>
+      </nav>
+
+      <div class="hero">
+        <img class="photo" id="p-photo" alt="Your photo" hidden>
+        <div class="hero-text">
+          <span class="hello">Hello, I’m</span>
+          <h2 id="p-name">Your Name</h2>
+          <p id="p-tagline">Your tagline</p>
+          <a class="cta" id="p-cta" hidden>Say Hello!</a>
+        </div>
+      </div>
+
+      <div class="content">
+        <h3>About</h3>
+        <p id="p-about">Your short introduction will appear here.</p>
+
+        <div id="p-sections"></div>
+
+        <div id="p-contact" hidden>
+          <h3>Contact</h3>
+          <p><span id="p-email"></span><br><span id="p-link"></span></p>
+        </div>
+      </div>
+
+    </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
